@@ -17,6 +17,24 @@ import LoadingPage from "../../loading_blocks/LoadingPage"
 import CampaignTypes from "../../../enums/EnemsCampaignTypes"
 
 
+/**
+ * Pack simulator (route "/simulator").
+ *
+ * Flow:
+ * 1. On mount the packs from the router state (set by PackSelectorPage) are
+ *    opened via GetCardsFromSecretPacks. The cards of the current pack are shown
+ *    face down (HiddenCard).
+ * 2. Cards can be flipped one by one, or all at once with "Open Pack".
+ *    "Next pack" moves to the next opened pack.
+ * 3. Every SR or UR card unlocks the Secret Packs it belongs to. They appear in
+ *    the side panel and become clickable after the last card of the last pack
+ *    has been flipped.
+ * 4. Clicking an unlocked Secret Pack opens new packs of it:
+ *    - Normal campaign: 10 packs, afterwards Secret Packs are locked
+ *    - XL campaign: 5 packs, unlocked Secret Packs are kept; locked after the
+ *      second switch
+ *    (the very first switch always opens 10 packs)
+ */
 function PacksimPage() {
     const location = useLocation()
 

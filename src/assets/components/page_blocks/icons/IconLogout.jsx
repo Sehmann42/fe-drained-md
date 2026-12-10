@@ -1,3 +1,6 @@
+/**
+ * Header icon for logout.
+ */
 const IconLogout = () => {
 
     return <>

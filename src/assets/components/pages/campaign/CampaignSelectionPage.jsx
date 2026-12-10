@@ -16,6 +16,17 @@ import FriendsList from "../../page_blocks/friendsList/FriendsList"
 import EditCampaignItemModal from "../../page_blocks/campaign/EditCampaignItemModal"
 import * as bootstrap from 'bootstrap';
 
+/**
+ * Campaign selection page (route "/campaigns"), first page after login.
+ *
+ * - Lists all campaigns of the user; clicking one stores its id and type in
+ *   cookies and opens the collection page.
+ * - Shows open invites on the right side (only if there are any); accepting
+ *   one reloads the campaign list.
+ * - "New Campaign" tile opens the create dialog (NewCampaignItem).
+ * - The settings icon of a campaign opens EditCampaignItemModal (rename/delete).
+ * - The friend list is shown on the left.
+ */
 const CampaignSelectionPage = () => {
     
     const navigate = useNavigate()

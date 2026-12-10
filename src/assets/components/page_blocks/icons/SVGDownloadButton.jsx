@@ -1,3 +1,7 @@
+/**
+ * Download icon for the YDK export (inline SVG).
+ * @param {string} props.ratio size
+ */
 const SVGDownloadButton = ({ratio}) => {
     return <>
         <svg

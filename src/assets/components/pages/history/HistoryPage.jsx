@@ -6,6 +6,11 @@ import { useState } from "react"
 import Collection from "../../page_blocks/collection/Collection"
 import HistoryItem from "./HistoryItem"
 
+/**
+ * History page (route "/history"): all pack openings of the selected campaign,
+ * newest first. Packs with the same name inside one opening are merged into one
+ * entry, so every opening shows each pack once with all its cards.
+ */
 const HistoryPage = () => {
 
     const [historyData, setHistoryData] = useState([])

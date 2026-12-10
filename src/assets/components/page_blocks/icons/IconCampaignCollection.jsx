@@ -1,3 +1,7 @@
+/**
+ * Header icon for the campaign selection.
+ * @param {string} [props.ratio="50px"] size
+ */
 const IconCampaignCollection = ({ratio = "50px"}) => {
 
     return <>

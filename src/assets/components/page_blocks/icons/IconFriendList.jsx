@@ -1,3 +1,7 @@
+/**
+ * Friend list icon (inline SVG).
+ * @param {string} props.ratio size
+ */
 const IconFriendList = ({ratio}) => {
 
     return <>

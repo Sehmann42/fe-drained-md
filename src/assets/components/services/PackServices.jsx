@@ -1,6 +1,11 @@
 import api from "../axios/Api";
 import { GetCampaignToken, GetSessionToken } from "./TokenStorage";
 
+/**
+ * Backend calls for Secret Packs and pack openings.
+ * `Dummydata`, `DummydataSim` and `DummyDataMasterPackImage` are test data
+ * from early development and are not used anymore.
+ */
 const BackendUrls = {
     GETALLSECRETPACKS : "/secretpacks/",
     GETSECRETPACKSIMAGE : "/secretpacksimage/",
@@ -505,6 +510,11 @@ const DummyDataMasterPackImage = {
 
 const packImageCache = new Map()
 
+/**
+ * Loads the image URL of a Secret Pack (POST /secretpacksimage/), cached per pack name.
+ * Deprecated: pack data from the backend now already contains image_url.
+ * @param {string} packName
+ */
 export const GetSecretPackImage = async (packName) => {
 
     const cached = packImageCache.get(packName)
@@ -540,6 +550,12 @@ export const GetSecretPackImage = async (packName) => {
     return promise
 }
 
+/**
+ * Loads all Secret Packs (GET /secretpacks/).
+ * @param {string} session (currently not sent)
+ * @returns {Promise<{success: boolean, response?: AxiosResponse, error?: Error}>}
+ *          the packs are in response.data (pack_id, pack_name, image_url, wide_image_url)
+ */
 export const GetAllSecretPacks = async (session) => {
     try{
         //Dev Mode:
@@ -559,6 +575,9 @@ export const GetAllSecretPacks = async (session) => {
     }
 }
 
+/**
+ * Unfinished / unused: meant to load the Secret Packs a card can be found in.
+ */
 export const GetSecretPacksFromCard = (session, cardId) => {
     try{
         const response = api.get(BackendUrls.GETSECRETPACKSFROMCARD, {session})
@@ -569,6 +588,10 @@ export const GetSecretPacksFromCard = (session, cardId) => {
     }
 }
 
+/**
+ * Unfinished / unused single-pack variant of GetCardsFromSecretPacks.
+ * Does not work as is (`openPackPromise` and `response` are not defined).
+ */
 export const GetCardsFromSecretPack = (session, secretpackId, amount) => {
     try{
 
@@ -602,6 +625,16 @@ export const GetCardsFromSecretPack = (session, secretpackId, amount) => {
 
 const openPackPromises = new Map()
 
+/**
+ * Opens packs and returns their cards (POST /openpacks/).
+ * Only one request per session runs at a time; a second call while the first
+ * is pending returns the same promise (protects against double clicks and
+ * React StrictMode double effects).
+ * @param {string} session
+ * @param {Array<{pack_id: number, amount: number}>} secretPacks packs to open
+ * @returns {Promise<{success: boolean, data?: Array, unlocked_packs?: Array, error?: Error}>}
+ *          data: opened packs ({packName, cards}), unlocked_packs: all Secret Packs with id and image
+ */
 export const GetCardsFromSecretPacks = async (session, secretPacks) => {
     // Gibt es bereits einen laufenden Request für diese Session?
     if (openPackPromises.has(session)) {

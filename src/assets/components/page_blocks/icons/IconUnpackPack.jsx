@@ -1,3 +1,6 @@
+/**
+ * "Open Pack" icon in the pack simulator.
+ */
 const IconUnpackPack = () => {
 
     return <>

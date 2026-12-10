@@ -15,6 +15,13 @@ import LoadingPage from "../../loading_blocks/LoadingPage";
 import ListObject from "../wrapper/ListObject";
 import CampaignTypes from "../../../enums/EnemsCampaignTypes";
 
+/**
+ * "New Campaign" tile plus the create campaign dialog.
+ * In the dialog the user enters a name, picks a campaign type and moves friends
+ * from "Deine Freunde" to "Hinzugefügte Freunde". On "Create Campaign!" the
+ * campaign is created, the selected friends are invited, the campaign is
+ * selected and the collection page opens.
+ */
 const NewCampaignItem = () => {
 
     const campaignModalRef = useRef(null)

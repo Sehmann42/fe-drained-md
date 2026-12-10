@@ -1,3 +1,7 @@
+/**
+ * Small Drained MD logo.
+ * @param {string} props.ratio size
+ */
 const IconDrainedMDSmall = ({ratio}) => {
 
     return <>

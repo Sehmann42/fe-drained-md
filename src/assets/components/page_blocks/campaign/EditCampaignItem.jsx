@@ -5,6 +5,11 @@ import { useRef, useEffect } from "react";
 
 
 
+/**
+ * Settings icon button of a campaign tile. Opens the EditCampaignItemModal.
+ * @param {object} props.editCampaignModalData campaign data passed to the modal
+ * @param {function} props.openCampaignEditModal
+ */
 const EditCampaignItem = ({editCampaignModalData, openCampaignEditModal, ratio="40px"}) => {
 
     const handleOnClick = (event) => {

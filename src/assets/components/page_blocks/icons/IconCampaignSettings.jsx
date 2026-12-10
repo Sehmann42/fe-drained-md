@@ -1,3 +1,7 @@
+/**
+ * Gear icon to open the campaign settings.
+ * @param {string|number} props.ratio size
+ */
 const IconCampaignSettings = ({ratio}) => {
 
     return <>

@@ -2,6 +2,13 @@ import { useEffect } from "react"
 import EditCampaignItem from "./EditCampaignItem"
 
 
+/**
+ * Campaign tile on the campaign selection page with name and players.
+ * Clicking it selects the campaign; the settings icon opens the edit modal.
+ * @param {{pid, name, players, type}} props.data campaign from the backend
+ * @param {function} props.handleOnClickEvent called with (campaign_id, campaign_type)
+ * @param {function} props.openCampaignEditModal called with the campaign data
+ */
 const CampaignItem = ({data, handleOnClickEvent, openCampaignEditModal}) => {
 
     const CampaignItemData = {

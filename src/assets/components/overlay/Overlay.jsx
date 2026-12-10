@@ -3,6 +3,14 @@ import OverlayUpdateStatus from "./OverlayUpdateStatus"
 import CardPreviewDialog from "./CardPreviewDialog"
 import { OverlayContext } from "./OverlayContext"
 
+/**
+ * Global overlay layer rendered around all pages (see App.jsx).
+ * Provides the OverlayContext with:
+ *   - showCardPreview(cardData, anchorRect) / hideCardPreview(): shows the
+ *     CardPreviewDialog next to the hovered card (used by YGOCard)
+ *   - updateStatus / setUpdateStatus: state for the (currently hidden) status popup
+ * @param {{children: React.ReactNode}} props
+ */
 const Overlay = ({children}) => {
 
     const [updateStatus, setUpdateStatus] = useState([])

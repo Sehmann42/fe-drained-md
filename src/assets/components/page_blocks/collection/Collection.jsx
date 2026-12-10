@@ -1,5 +1,13 @@
 import "../../../css/Collection/collection.css"
 
+/**
+ * Generic scrollable grid container. Used for card lists, packs, campaigns,
+ * invites and friends.
+ * @param {React.ReactNode} props.children grid items
+ * @param {number} props.elementsPerRow number of columns
+ * @param {string} [props.maxHeight="95%"] height of the grid area
+ * @param {string} [props.gap="1rem"] gap between items
+ */
 const Collection = ({children, elementsPerRow, maxHeight = "95%", gap="1rem"}) => {
 
     return <>

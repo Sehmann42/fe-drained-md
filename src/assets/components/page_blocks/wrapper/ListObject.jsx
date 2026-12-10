@@ -1,3 +1,9 @@
+/**
+ * Bordered, vertically scrollable list container (used for the friend lists in
+ * the create campaign dialog).
+ * @param {React.ReactNode} props.children
+ * @param {string} props.maxHeight
+ */
 const ListObject = ({children, maxHeight}) => {
     return <>
         <div className=" h-100 ">

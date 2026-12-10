@@ -1,6 +1,10 @@
 import PageFooter from "../../page_blocks/footer/Footer"
 import PageHeader from "../../page_blocks/header/Header"
 
+/**
+ * Credits page (route "/credits"): attribution links for all used icons and images.
+ * Add an entry here whenever a new external icon is used.
+ */
 const CreditsPage = () => {
     return <>
     <div className="d-flex flex-column align-items-center main-background h-100">

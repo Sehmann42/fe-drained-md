@@ -1,3 +1,6 @@
+/**
+ * "Next pack" icon in the pack simulator.
+ */
 const IconOpenNextPack = () => {
 
     return <>

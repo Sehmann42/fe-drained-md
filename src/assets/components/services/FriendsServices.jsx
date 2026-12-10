@@ -1,5 +1,8 @@
 import api from "../axios/Api"
 
+/**
+ * Backend calls for the friend list.
+ */
 const FriendUrls = {
     ADDFRIEND: "/friend/add",
     GETFRIEND: "/friend/get",
@@ -8,6 +11,11 @@ const FriendUrls = {
 
 const enviroment = import.meta.env.MODE
 
+/**
+ * Loads the friends of the user (POST /friend/get).
+ * @param {string} session
+ * @returns {Promise<{success: boolean, friends: Array}>} friends with username, status, profile_pic, ...
+ */
 export async function ServiceGetFriendsListFromUser(session) {
     try{
         if (enviroment == "development" && false){
@@ -30,6 +38,11 @@ export async function ServiceGetFriendsListFromUser(session) {
     }
 }
 
+/**
+ * Adds a user as friend (POST /friend/add). Not used in the UI yet.
+ * @param {string} session
+ * @param {string} username
+ */
 export async function ServiceAddFriend(session, username) {
     try{
         if (enviroment == "development" && false){
@@ -53,6 +66,11 @@ export async function ServiceAddFriend(session, username) {
     }
 }
 
+/**
+ * Removes a friend (POST /friend/remove). Not used in the UI yet.
+ * @param {string} session
+ * @param {string|number} user_id
+ */
 export async function ServiceRemoveFriend(session, user_id) {
     try{
         if (enviroment == "development" && false){

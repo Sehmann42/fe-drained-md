@@ -1,3 +1,7 @@
+/**
+ * Database icon for "Alle Karten" on the collection page (inline SVG).
+ * @param {string} props.ratio size
+ */
 const SVGCollectionDB = ({ratio}) => {
     return <>
         <svg

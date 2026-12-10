@@ -4,6 +4,11 @@ import { GetSessionToken, GetCampaignToken } from "./TokenStorage"
 
 const enviroment = import.meta.env.MODE
 
+/**
+ * Backend calls for campaigns: create, list, rename, delete, invites and history.
+ * The dummyData* arrays below are leftovers from offline development and are
+ * currently disabled (`enviroment == "development" && false`).
+ */
 const CampaignUrls = {
     CREATE: "/campaign/create",
     GET: "/campaign/get",
@@ -116,6 +121,13 @@ const dummyDataFriendsList = [
     "Pfanneeeeeeeeeeeeeeeeeeeeeee", "Kev", "Pfanneeeeeeeeeeeeeeeeeeeeeee", "Kev", "Pfanneeeeeeeeeeeeeeeeeeeeeee", "Kev"
 ]
 
+/**
+ * Creates a new campaign (POST /campaign/create).
+ * @param {string} campaignName
+ * @param {string} session
+ * @param {string} type campaign type (see EnemsCampaignTypes.jsx)
+ * @returns {Promise<AxiosResponse>} response.data.campaign_id holds the new id
+ */
 export async function ServiceCreateCampaign(campaignName, session, type) {
     const CreateData = {
         campaign_name : campaignName,
@@ -128,6 +140,12 @@ export async function ServiceCreateCampaign(campaignName, session, type) {
     return response
 }
 
+/**
+ * Invites users to a campaign (POST /campaign/invite).
+ * @param {string} session
+ * @param {Array<string|number>} users ids of the invited users
+ * @param {string|number} campaign_id
+ */
 export async function ServiceInviteUsersToCampaign(session, users, campaign_id){
     const InviteData = {
         session : session,
@@ -139,6 +157,11 @@ export async function ServiceInviteUsersToCampaign(session, users, campaign_id){
     return response
 }
 
+/**
+ * Loads all campaigns the user takes part in (POST /campaign/get).
+ * @param {string} session
+ * @returns {Promise<{success: boolean, data: Array}>} campaigns in `data` (pid, name, players, type)
+ */
 export async function ServiceGetCampaignsFromUser(session) {
 
     const GetCampaignData = {
@@ -162,6 +185,11 @@ export async function ServiceGetCampaignsFromUser(session) {
     }
 }
 
+/**
+ * Loads the open campaign invites of the user (POST /campaign/get/invites).
+ * @param {string} session
+ * @returns {Promise<{success: boolean, invites: Array}>}
+ */
 export async function ServiceGetInvitesFromUser(session) {
 
     try {
@@ -183,6 +211,11 @@ export async function ServiceGetInvitesFromUser(session) {
     }
 }
 
+/**
+ * Accepts a campaign invite (POST /campaign/accept).
+ * @param {string} session
+ * @param {string|number} invite_id
+ */
 export async function ServiceAcceptInviteToCampaign(session, invite_id) {
 
     try{
@@ -203,6 +236,11 @@ export async function ServiceAcceptInviteToCampaign(session, invite_id) {
     }
 }
 
+/**
+ * Deletes a campaign (POST /campaign/delete).
+ * @param {string} session
+ * @param {string|number} campaign_id
+ */
 export async function ServiceDeleteCampaign(session, campaign_id) {
     try{
         if (enviroment == "development" && false){
@@ -222,6 +260,12 @@ export async function ServiceDeleteCampaign(session, campaign_id) {
     }
 }
 
+/**
+ * Renames a campaign (POST /campaign/rename).
+ * @param {string} session
+ * @param {string|number} campaign_id
+ * @param {string} campaign_name new name
+ */
 export async function ServiceRenameCampaign(session, campaign_id, campaign_name) {
     try{
         if (enviroment == "development" && false){
@@ -244,6 +288,12 @@ export async function ServiceRenameCampaign(session, campaign_id, campaign_name)
     }
 }
 
+/**
+ * Loads the pack opening history of the selected campaign (POST /campaign/history).
+ * Uses the session and campaign id stored in the cookies.
+ * @returns {Promise<object>} data[0].history is a JSON string: an array of openings,
+ * each opening an array of packs ({pack_name, cards})
+ */
 export async function ServiceGetCampaignHistory() {
     try{
         const HistoryDataRequest = {

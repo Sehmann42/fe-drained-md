@@ -7,6 +7,12 @@ import { GetSessionToken } from "../../services/TokenStorage"
 import SideFriendListItem from "./SideFriendListItem"
 import IconFriendList from "../icons/IconFriendList"
 
+/**
+ * Friend list sidebar on the campaign selection page.
+ * Loads the friends of the user and shows them with online status.
+ * Adding/removing friends is not implemented yet.
+ * @param {string} [props.width="15%"]
+ */
 const FriendsList = ({width = "15%"}) => {
 
     const [isLoading, setIsLoading] = useState(true)

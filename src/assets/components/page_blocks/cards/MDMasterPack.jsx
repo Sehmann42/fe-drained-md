@@ -3,6 +3,12 @@ import { useEffect, useState } from "react"
 import "../../../css/Collection/secretpack.css"
 import { GetSecretPackImage } from "../../services/PackServices"
 
+/**
+ * Clickable Secret Pack tile with name and image. Uses the wide image if the
+ * pack has one, otherwise the normal image, otherwise the card back.
+ * @param {object} props.packData pack (pack_id, pack_name, image_url, wide_image_url)
+ * @param {function} props.handleClickEventPack called with packData on click
+ */
 const MDMasterPack = ({packData, handleClickEventPack}) => {
     const [srcLink, setSrcLink] = useState("https://images.ygoprodeck.com/images/cards/back_high.jpg")
     const [hasWideImage, setHasWideImage] = useState(false)

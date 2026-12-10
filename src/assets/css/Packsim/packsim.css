@@ -1,3 +1,5 @@
+/* Pack simulator layout, buttons and the Secret Pack side panel incl. lock state (PacksimPage.jsx). */
+
 .packGrid {
     border: 1px solid white;
     border-radius: 10px;

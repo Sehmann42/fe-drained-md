@@ -1,3 +1,8 @@
+/**
+ * Basket icon (inline SVG).
+ * @param {number|string} [props.ratio=24] size
+ * @param {string} [props.color="#814AF6"] colour
+ */
 const SVGBasket = ({ratio = 24, color = "#814AF6" , ...props}) => {
     return (
     <svg

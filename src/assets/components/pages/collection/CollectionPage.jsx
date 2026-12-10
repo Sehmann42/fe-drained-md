@@ -16,6 +16,17 @@ import SVGDownloadButton from "../../page_blocks/icons/SVGDownloadButton"
 import SVGCollectionStack from "../../page_blocks/icons/SVGCollectionStack"
 import SVGCollectionDB from "../../page_blocks/icons/SVGCollectionDB"
 
+/**
+ * Collection page (route "/collection") for the selected campaign.
+ *
+ * Left side: the user's collection
+ *   - search by card name, sorted alphabetically
+ *   - add (+) / remove (-) a copy of a card; removals are batched in the service
+ *   - export the collection as .ydk file
+ * Right side: the complete card database
+ *   - search (needs at least 3 characters) and add cards to the collection
+ * Hovering a card shows its details (CardPreviewDialog via YGOCard).
+ */
 function CollectionPage() {
     
     const [allCardFromDB, setAllCardsFromDB] = useState([])

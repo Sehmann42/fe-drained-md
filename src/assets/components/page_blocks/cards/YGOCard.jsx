@@ -3,6 +3,13 @@ import { useEffect, useRef, useState } from "react"
 import "../../../css/Collection/ygocard.css"
 import { useOverlay } from "../../overlay/OverlayContext"
 
+/**
+ * Displays a single card with its image, a rarity effect (R / SR / UR) and the
+ * owned amount. Hovering shows the CardPreviewDialog via the overlay.
+ * @param {object} props.cardData card data (image_url, rarity, amount, ...)
+ * @param {React.ReactNode} [props.children] extra content, e.g. add/remove buttons
+ * @param {string} [props.picRatio="inherit"] image width and height
+ */
 const YGOCard = ({children, cardData, picRatio = "inherit"}) => {
 
     const [cardRarity, setCardRarity] = useState("")

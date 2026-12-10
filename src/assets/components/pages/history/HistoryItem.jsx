@@ -3,6 +3,12 @@ import Collection from "../../page_blocks/collection/Collection"
 import YGOCard from "../../page_blocks/cards/YGOCard"
 import { useState } from "react"
 
+/**
+ * One opening on the history page: lists every pack of the opening with its cards.
+ * @param {number} props.index number of the opening (shown as "Opening : n")
+ * @param {string} [props.maxHeight="900px"]
+ * @param {Array<{pack_name: string, cards: Array}>} props.openingData
+ */
 const HistoryItem = ({index, maxHeight = "900px", openingData = []}) => {
     const [packsData, setPacksData] = useState([])
 

@@ -3,6 +3,17 @@ import YGOCard from "./YGOCard";
 
 import "../../../../assets/css/Packsim/hiddencard.css"
 
+/**
+ * Face-down card in the pack simulator. Clicking flips it with a fade animation
+ * and then shows the YGOCard. The card back already glows in the rarity colour.
+ * It flips automatically when the whole pack is opened (cardData.openPack) and
+ * resets when the next pack is shown (cardData.currPack changes).
+ * @param {object} props.cardData
+ * @param {object} props.cardData.data the card
+ * @param {number} props.cardData.currPack index of the current pack
+ * @param {boolean} props.cardData.openPack true when "Open Pack" was clicked
+ * @param {function} props.cardData.flipCard callback when the card is flipped
+ */
 const HiddenCard = ({cardData}) => {
 
     const [isHidden, setIsHidden] = useState(true)

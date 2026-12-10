@@ -11,6 +11,14 @@ const DIALOG_WIDTH = 300
 const DIALOG_MAX_HEIGHT = 480
 const DIALOG_MARGIN = 16
 
+/**
+ * Floating info panel with details of a card (image, rarity, owned amount, type,
+ * race, ATK/DEF, level, archetype, id, description).
+ * Positions itself to the right of the hovered card, or to the left if there is
+ * not enough space, and stays inside the viewport. Rendered by <Overlay />.
+ * @param {object} props.cardData card data as returned by the backend
+ * @param {DOMRect} props.anchorRect bounding rect of the hovered card
+ */
 const CardPreviewDialog = ({cardData, anchorRect}) => {
 
     if (!cardData || !anchorRect) return null

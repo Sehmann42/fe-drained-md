@@ -24,6 +24,25 @@ import { GetSessionToken } from '../services/TokenStorage'
 import { LogoutUser } from '../services/AuthenticationServices';
 import HistoryPage from '../pages/history/HistoryPage';
 
+/**
+ * Central routing table of the app.
+ *
+ * - On first mount it redirects to the campaign selection if a session cookie
+ *   exists, otherwise to the login page.
+ * - All pages are lazy-loaded; while a page chunk loads, <LoadingPage /> is shown.
+ * - Pages that need a logged-in user are wrapped in <ProtectedRoute />,
+ *   which validates the session token against the backend.
+ *
+ * Routes (see enums/EnumsPages.jsx):
+ *   /              LoginPage
+ *   /campaigns     CampaignSelectionPage   (protected)
+ *   /collection    CollectionPage          (protected)
+ *   /packselector  PackSelectorPage        (protected)
+ *   /simulator     PacksimPage             (protected)
+ *   /deckselector  DeckSelectorPage        (protected, placeholder)
+ *   /credits       CreditsPage
+ *   /history       HistoryPage
+ */
 function PageRouter() {
     const navigate = useNavigate()
 

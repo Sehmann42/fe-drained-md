@@ -1,3 +1,6 @@
+/**
+ * Export icon (40px).
+ */
 const IconExport = () => {
 
     return <>

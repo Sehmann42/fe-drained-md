@@ -1,3 +1,5 @@
+/* Card detail popup shown on hover (CardPreviewDialog.jsx). */
+
 .card-preview-dialog {
     position: fixed;
     z-index: 9999;

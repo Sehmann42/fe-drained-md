@@ -10,6 +10,10 @@ const BASEURL = {
   TOKEN: "/token/"
 }
 
+/**
+ * Asks the backend (POST /token/) whether the stored session token is still valid.
+ * @returns {Promise<object|false>} backend response data, or false on network error
+ */
 const checkIfTokesIsValid = async () => {
   try{
     const session = GetSessionToken()
@@ -22,6 +26,13 @@ const checkIfTokesIsValid = async () => {
   }
 }
 
+/**
+ * Route guard for pages that require a logged-in user.
+ * Validates the session token on mount; shows "Loading..." while checking,
+ * redirects to the login page (and deletes the token) if it is invalid,
+ * otherwise renders its children.
+ * @param {{children: React.ReactNode}} props
+ */
 export default function ProtectedRoute({ children }) {
 
   const [isValid, setIsValid] = useState(null)

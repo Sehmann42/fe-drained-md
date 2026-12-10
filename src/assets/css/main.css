@@ -1,3 +1,5 @@
+/* Global styles: layout helpers (body, backgrounds, widths), buttons, rarity effects (isR / isSR / isUR) and form elements. */
+
 /* Chrome, Safari, Edge, Opera */
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {

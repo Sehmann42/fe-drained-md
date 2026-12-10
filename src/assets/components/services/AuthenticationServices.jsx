@@ -7,6 +7,12 @@ const BackendRoutes = {
     UserLogout: "/logout/"
 }
 
+/**
+ * Logs a user in (POST /login/).
+ * @param {string} username
+ * @param {string} password
+ * @returns {Promise<{success: boolean, data?: {session: string}, error?: Error}>}
+ */
 export const LoginUser = async (username, password) => {
     try {
         const UserData = {username, password}
@@ -23,6 +29,11 @@ export const LoginUser = async (username, password) => {
     }
 }
 
+/**
+ * Logs the user out (POST /logout/) and deletes the local session cookie.
+ * @param {string} session current session token
+ * @returns {Promise<{success: boolean, data?: object, error?: Error}>}
+ */
 export const LogoutUser = async (session) => {
     try {
         

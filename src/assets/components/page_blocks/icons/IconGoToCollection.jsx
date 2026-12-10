@@ -1,3 +1,6 @@
+/**
+ * Header icon for the collection page.
+ */
 const IconGoToCollection = () => {
 
     return <>

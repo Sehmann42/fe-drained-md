@@ -2,6 +2,13 @@ import React from "react";
 import { useEffect } from "react";
 import SVGDelete from "../icons/SVGDelete";
 
+/**
+ * One pack in the basket: image, name, amount input with +/- and a delete button.
+ * Decreasing the amount below 1 removes the pack from the basket.
+ * @param {{pack_id: number, name: string, image_url: string, amount: number}} props.data
+ * @param {Array} props.basketRef current basket array
+ * @param {function} props.setBasket setter for the basket state
+ */
 const BasketItem = ({data, basketRef, setBasket}) => {
 
     const changeAmount = (event) => {

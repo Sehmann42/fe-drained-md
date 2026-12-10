@@ -4,6 +4,9 @@ import "../../../css/Footer/footer.css"
 import { useNavigate } from "react-router-dom"
 import { Pages } from "../../../enums/EnumsPages"
 
+/**
+ * Footer shown on every page, with a link to the credits page.
+ */
 const PageFooter = () => {
     const navigate = useNavigate()
 

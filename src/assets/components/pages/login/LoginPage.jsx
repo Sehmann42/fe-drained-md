@@ -9,6 +9,12 @@ import { useEffect } from 'react';
 import LoadingPage from "../../loading_blocks/LoadingPage"
 
 
+/**
+ * Login page (route "/").
+ * Sends username and password to the backend, stores the returned session token
+ * in a cookie and navigates to the campaign selection. The form can also be
+ * submitted with the Enter key.
+ */
 function LoginPage (){
     const navigate = useNavigate()
 

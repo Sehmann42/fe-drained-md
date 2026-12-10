@@ -1,6 +1,11 @@
 import api from "../axios/Api";
 import { GetCampaignToken } from "./TokenStorage";
 
+/**
+ * Backend calls for the card collection of the selected campaign and for the
+ * card database. All collection calls send the campaign id from the cookie.
+ * `Dummydata` is test data from early development and is not used anymore.
+ */
 const BackendUrls = {
     GETALLCARDSFROMCOLLECTION: "/collection/",
     ADDCARDTOCOLLECTION:"/addcard/",
@@ -85,6 +90,12 @@ let cardsPromise = null
 const collectionCache = new Map()
 const collectionPromises = new Map()
 
+/**
+ * Loads every card that exists in the card database (GET /allcards).
+ * The result is cached in memory for the lifetime of the page, and parallel
+ * calls share one request.
+ * @returns {Promise<{success: boolean, data?: object, cached?: boolean, error?: Error}>}
+ */
 export const GetAllCardsFromDB = async () => {
 
     // Daten bereits vorhanden
@@ -128,6 +139,12 @@ export const GetAllCardsFromDB = async () => {
     return cardsPromise
 }
 
+/**
+ * Loads the user's collection of the selected campaign (POST /collection/).
+ * Parallel calls for the same session share one request.
+ * @param {string} session
+ * @returns {Promise<{success: boolean, data?: {collection: Array}, error?: Error}>}
+ */
 export const GetAllCardsFromCollection = async (session) => {
 
     // Cache Hit
@@ -185,6 +202,10 @@ export const GetAllCardsFromCollection = async (session) => {
     return promise
 }
 
+/**
+ * Legacy helper to update the in-memory collection cache after adding a card.
+ * Currently unused (and references an undefined `session` variable).
+ */
 export const AddCardToCacheCollection = (id, cardData) => {
     if (collectionCache) {
             const tmpCollection = collectionCache.get(session);
@@ -211,6 +232,12 @@ export const AddCardToCacheCollection = (id, cardData) => {
         }
 }
 
+/**
+ * Adds one copy of a card to the collection (POST /addcard/).
+ * @param {string} session
+ * @param {number} id card id
+ * @returns {Promise<{success: boolean, data?: object, error?: Error}>} data contains the added card
+ */
 export const AddCardToCollection = async (session, id) => {
 
     const AddCardData = {
@@ -282,6 +309,12 @@ export const AddCardToCollection = async (session, id) => {
     }
 }
 
+/**
+ * Removes one copy of a card (POST /removecard/).
+ * Legacy single-request variant, replaced by RemoveCardsFromCollection.
+ * @param {string} session
+ * @param {number} id card id
+ */
 export const RemoveCardFromCollection = async (session, id) => {
     try{
         //Dev Mode:
@@ -311,6 +344,14 @@ export const RemoveCardFromCollection = async (session, id) => {
 let cachedCards = []
 let removeTimeout = null
 
+/**
+ * Removes copies of cards from the collection, batched (POST /removecards/).
+ * Every call adds the id to a queue; 500 ms after the last call all queued ids
+ * are sent in one request. This keeps fast repeated clicks on "remove" cheap.
+ * @param {string} session
+ * @param {number} id card id
+ * @returns {Promise<{success: boolean, error?: Error}>}
+ */
 export const RemoveCardsFromCollection = async (session, id) => {
     
 
@@ -368,6 +409,10 @@ export const RemoveCardsFromCollection = async (session, id) => {
     }
 }
 
+/**
+ * Triggers a sync of the collection to the YGO database (POST /docs). Not used in the UI.
+ * @param {string} session
+ */
 export const SyncCollectionToYGODB = async (session) => {
     try{
 
@@ -378,6 +423,12 @@ export const SyncCollectionToYGODB = async (session) => {
     }
 }
 
+/**
+ * Exports the collection of the selected campaign as YDK deck file
+ * (POST /collection/export/ydk).
+ * @param {string} session
+ * @returns {Promise<{success: boolean, data?: string, error?: Error}>} data is the .ydk file content
+ */
 export const ExportCollection = async (session) => {
     try{
         const response = await api.post(BackendUrls.EXPORTCOLLECTION, {session: session, campaign_id: GetCampaignToken()})

@@ -1,5 +1,11 @@
 import { useEffect, useState } from "react"
 
+/**
+ * Profile picture with a status dot (green = online, red = offline).
+ * @param {string} [props.ratio="15px"] size
+ * @param {string} props.file image URL
+ * @param {string} props.status "online" or "offline"
+ */
 const IconDefaultProfile = ({ratio = "15px", file, status}) => {
     const [statusColor, setStatusColor] = useState("red")
 

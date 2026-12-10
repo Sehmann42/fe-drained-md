@@ -13,6 +13,14 @@ import IconDrainedMDSmall from "../icons/IconDrainedMDSmall"
 import IconDrainedMD from "../icons/IconDrainedMD"
 import IconCampaignHistory from "../icons/IconCampaignHistory"
 
+/**
+ * Header shown on every page: logo and navigation to pack opener, collection,
+ * history, campaigns and logout.
+ * "campaigns" also clears the selected campaign; "logout" ends the session in
+ * the backend and clears the cookies.
+ * @param {boolean} [props.blockPageChange=false] disables the navigation buttons
+ *        that need a selected campaign (used on the campaign selection page)
+ */
 const PageHeader = ({blockPageChange = false}) => {
 
     const navigate = useNavigate()

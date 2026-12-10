@@ -5,6 +5,14 @@ import { ServiceDeleteCampaign, ServiceRenameCampaign } from "../../services/Cam
 import { GetSessionToken } from "../../services/TokenStorage";
 import LoadingPage from "../../loading_blocks/LoadingPage";
 
+/**
+ * Bootstrap modal to rename or delete a campaign. After saving or deleting it
+ * reloads the campaign list and closes itself.
+ * @param {React.Ref} props.ref ref used by the parent to create the bootstrap.Modal
+ * @param {{campaignId, campaignName, campaignPlayers}} props.data campaign to edit
+ * @param {function} props.closeModalMethod
+ * @param {function} props.updateCampaigns reloads the campaign list
+ */
 const EditCampaignItemModal = ({ref, data, closeModalMethod, updateCampaigns}) => {
 
     const [isLoading, setIsLoading] = useState(false)

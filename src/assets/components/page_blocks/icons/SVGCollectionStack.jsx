@@ -1,3 +1,7 @@
+/**
+ * Card stack icon for "Deine Collection" (inline SVG).
+ * @param {string} props.ratio size
+ */
 const SVGCollectionStack = ({ratio}) => {
     return <>
         <svg

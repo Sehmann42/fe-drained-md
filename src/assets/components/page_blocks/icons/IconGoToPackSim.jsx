@@ -1,3 +1,6 @@
+/**
+ * Header icon for the pack opener.
+ */
 const IconGoToPackSim = () => {
 
     return <>

@@ -4,6 +4,10 @@ import "../../../css/FriendsList/SideFriendListItem.css"
 import { useState } from "react"
 import { useEffect } from "react"
 
+/**
+ * Entry in the friend list sidebar: profile picture with status dot, name and status.
+ * @param {{username: string, status: string, profile_pic?: string}} props.data
+ */
 const SideFriendListItem = ({data}) => {
 
     const SideFriendListItemData = {

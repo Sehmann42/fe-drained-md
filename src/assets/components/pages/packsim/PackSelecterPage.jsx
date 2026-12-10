@@ -14,6 +14,14 @@ import { Pages } from "../../../enums/EnumsPages"
 import LoadingPage from "../../loading_blocks/LoadingPage"
 import SVGBasket from "../../page_blocks/icons/SVGBasket"
 
+/**
+ * Pack selection page (route "/packselector").
+ *
+ * Shows all Secret Packs (the "Master Pack" always first). Clicking a pack puts
+ * it into the basket on the right, where the amount can be changed.
+ * "Packs Öffnen" navigates to the pack simulator and passes the basket as
+ * router state: [{pack_id, amount}].
+ */
 const PackSelectorPage = () => {
 
     const [basket, setBasket] = useState([])
