@@ -25,100 +25,100 @@ const CampaignUrls = {
 
 const dummyDataCampaings = [
     {
-        name: "Master Saga",
-        players: ["Sehmann","Pfanne","Kev","Sehmann","Pfanne","Kev","Sehmann","Pfanne","Kev"]
+        name: "Test Campaign 1",
+        players: ["test_user_1","test_user_2","test_user_3","test_user_1","test_user_2","test_user_3","test_user_1","test_user_2","test_user_3"]
     },
     {
-        name: "Master Saga Pfanne",
-        players: ["Sehmann","Pfanne"]
+        name: "Test Campaign 2",
+        players: ["test_user_1","test_user_2"]
     },
     {
-        name: "Master Saga Pfanne",
-        players: ["Sehmann","Test"]
+        name: "Test Campaign 2",
+        players: ["test_user_1","test_user_4"]
     },
     {
-        name: "Master Saga",
-        players: ["Sehmann","Pfanne","Kev"]
+        name: "Test Campaign 1",
+        players: ["test_user_1","test_user_2","test_user_3"]
     },
     {
-        name: "Master Saga Pfanne",
-        players: ["Sehmann","Pfanne"]
+        name: "Test Campaign 2",
+        players: ["test_user_1","test_user_2"]
     },
     {
-        name: "Master Saga Pfanne",
-        players: ["Sehmann","Test"]
+        name: "Test Campaign 2",
+        players: ["test_user_1","test_user_4"]
     },
     {
-        name: "Master Saga",
-        players: ["Sehmann","Pfanne","Kev"]
+        name: "Test Campaign 1",
+        players: ["test_user_1","test_user_2","test_user_3"]
     },
     {
-        name: "Master Saga Pfanne",
-        players: ["Sehmann","Pfanne"]
+        name: "Test Campaign 2",
+        players: ["test_user_1","test_user_2"]
     },
     {
-        name: "Master Saga Pfanne",
-        players: ["Sehmann","Test"]
+        name: "Test Campaign 2",
+        players: ["test_user_1","test_user_4"]
     },
     {
-        name: "Master Saga",
-        players: ["Sehmann","Pfanne","Kev"]
+        name: "Test Campaign 1",
+        players: ["test_user_1","test_user_2","test_user_3"]
     },
     {
-        name: "Master Saga Pfanne",
-        players: ["Sehmann","Pfanne"]
+        name: "Test Campaign 2",
+        players: ["test_user_1","test_user_2"]
     },
     {
-        name: "Master Saga Pfanne",
-        players: ["Sehmann","Test"]
+        name: "Test Campaign 2",
+        players: ["test_user_1","test_user_4"]
     },
 ]
 
 const dummyDataInvites = [
     {
-        campaign_name:"Master Sage",
-        invite_by:"Pfanne"
+        campaign_name:"Test Campaign 3",
+        invite_by:"test_user_2"
     },
     {
-        campaign_name:"Master Sage",
-        invite_by:"Pfanne"
+        campaign_name:"Test Campaign 3",
+        invite_by:"test_user_2"
     },
     {
-        campaign_name:"Master Sage",
-        invite_by:"Pfanne"
+        campaign_name:"Test Campaign 3",
+        invite_by:"test_user_2"
     },
     {
-        campaign_name:"Master Sage",
-        invite_by:"Pfanne"
+        campaign_name:"Test Campaign 3",
+        invite_by:"test_user_2"
     },
     {
-        campaign_name:"Master Sage",
-        invite_by:"Pfanne"
+        campaign_name:"Test Campaign 3",
+        invite_by:"test_user_2"
     },
     {
-        campaign_name:"Master Sage",
-        invite_by:"Pfanne"
+        campaign_name:"Test Campaign 3",
+        invite_by:"test_user_2"
     },
     {
-        campaign_name:"Master Sage",
-        invite_by:"Pfanne"
+        campaign_name:"Test Campaign 3",
+        invite_by:"test_user_2"
     },
     {
-        campaign_name:"Master Sage",
-        invite_by:"Pfanne"
+        campaign_name:"Test Campaign 3",
+        invite_by:"test_user_2"
     },
     {
-        campaign_name:"Master Sage",
-        invite_by:"Pfanne"
+        campaign_name:"Test Campaign 3",
+        invite_by:"test_user_2"
     },
     {
-        campaign_name:"Master Sage",
-        invite_by:"Pfanne"
+        campaign_name:"Test Campaign 3",
+        invite_by:"test_user_2"
     },
 ]
 
 const dummyDataFriendsList = [
-    "Pfanneeeeeeeeeeeeeeeeeeeeeee", "Kev", "Pfanneeeeeeeeeeeeeeeeeeeeeee", "Kev", "Pfanneeeeeeeeeeeeeeeeeeeeeee", "Kev"
+    "test_user_2", "test_user_3", "test_user_2", "test_user_3", "test_user_2", "test_user_3"
 ]
 
 /**

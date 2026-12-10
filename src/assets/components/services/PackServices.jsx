@@ -283,7 +283,7 @@ const DummydataSim = [
                         pack_type: "Normal Pack"
                     },
                     {
-                        pack_name: "Legends of Kev",
+                        pack_name: "Test Pack",
                         pack_type: "Secret Pack"
                     },
                 ]
@@ -388,7 +388,7 @@ const DummydataSim = [
                         pack_type: "Normal Pack"
                     },
                     {
-                        pack_name: "Legends of Kev",
+                        pack_name: "Test Pack",
                         pack_type: "Secret Pack"
                     },
                 ]
@@ -448,7 +448,7 @@ const DummydataSim = [
                         pack_type: "Normal Pack"
                     },
                     {
-                        pack_name: "Legends of Kev",
+                        pack_name: "Test Pack",
                         pack_type: "Secret Pack"
                     },
                 ]
